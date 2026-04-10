@@ -16,8 +16,10 @@ def search_products():
     try:
         with sqlite3.connect(DB_PATH) as conn:
             cursor = conn.cursor()
-            query = "SELECT id, name, price FROM products WHERE name LIKE ?"
-            cursor.execute(query, ("%" + search_term + "%",))
+            cursor.execute(
+                "SELECT id, name, price FROM products WHERE name LIKE ?",
+                ("%" + search_term.replace("%", "").replace("_", "") + "%",)
+            )
             results = cursor.fetchall()
 
         data = [
